@@ -6,10 +6,10 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-people_mcp = FastMCP(name="PeopleService")
+mcp = FastMCP(name="PeopleService")
 
 
-@people_mcp.tool()
+@mcp.tool()
 def hibob_people_search(fields: list = [], filters: list = []) -> dict:
     """
     Search for employees in HiBob using advanced filters.
@@ -48,7 +48,7 @@ def hibob_people_search(fields: list = [], filters: list = []) -> dict:
     return hibob_api_call(hibob_token, "people/search", body)
 
 
-@people_mcp.tool()
+@mcp.tool()
 def hibob_get_employee_fields() -> dict:
     """
     Get metadata about all employee fields from HiBob.
